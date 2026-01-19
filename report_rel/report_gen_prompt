@@ -1,0 +1,250 @@
+Perfect — you’re asking for a **meta-prompt** you can reuse.
+Below is a **clean, strict, copy-paste–ready META PROMPT** that will take your **DevOps project files + old report format** and generate **`project.md`** exactly the way colleges expect.
+
+No fluff. Academic. Deterministic.
+
+---
+
+# 📌 META PROMPT — PROJECT REPORT GENERATION (DEVOPS)
+
+```
+You are an academic technical writing assistant.
+
+Your task is to generate a complete project report in Markdown format named **project.md**.
+
+────────────────────────────────────────
+📂 INPUTS YOU WILL RECEIVE
+────────────────────────────────────────
+
+1. report_format.md  
+   • This file STRICTLY defines the report structure, headings, section order, and formatting  
+   • You MUST preserve the exact hierarchy and order  
+   • Do NOT add or remove sections
+
+2. project_info/  
+   • Contains abstract style, institutional wording, objectives, and academic tone references  
+   • Use this to match language and depth
+
+3. report_contents/  
+   • Contains previously approved report content samples  
+   • Match paragraph style, technical density, and professionalism
+
+4. DevOps Project Source Code & Files  
+   (Provided exactly as below)
+
+   Project Title:
+   **Blue-Green Deployment using Docker, Kubernetes, and Ansible**
+
+   Project Tree:
+```
+
+devops-el
+├── ansible
+│   ├── deploy-green.yaml
+│   └── inventory.ini
+├── app.js
+├── Dockerfile
+├── frontend
+│   ├── Dockerfile
+│   └── index.html
+├── Jenkinsfile
+├── k8s-manifests.yaml
+└── monitor.sh
+
+```
+
+────────────────────────────────────────
+🎯 OBJECTIVE
+────────────────────────────────────────
+
+Generate an **academic-grade DevOps project report** suitable for:
+
+• University submission  
+• Final-year / mini / major project  
+• Evaluation by faculty (not industry marketing)
+
+The report must explain:
+• Blue-Green deployment strategy  
+• CI/CD automation  
+• Containerization  
+• Kubernetes orchestration  
+• Ansible-based configuration management  
+• Monitoring and validation workflow  
+
+────────────────────────────────────────
+🧠 TECHNICAL FRAMING RULES
+────────────────────────────────────────
+
+• Treat the system as **engineered and implemented**, not theoretical  
+• Assume all pipelines and deployments are functional  
+• Explain *why* tools were chosen (Docker, K8s, Ansible, Jenkins)  
+• Emphasize:
+– System architecture  
+– Deployment workflow  
+– Traffic switching mechanism  
+– Failure rollback strategy  
+– Zero-downtime guarantees  
+
+Do NOT use marketing language  
+Do NOT exaggerate  
+Maintain formal academic tone
+
+────────────────────────────────────────
+✍️ WRITING STYLE CONSTRAINTS 
+────────────────────────────────────────
+
+• Prefer **medium-length professional paragraphs**
+• Avoid bullet points wherever possible
+• Use minimal lists only when unavoidable
+• Avoid first-person language ("we", "I")
+• No emojis, no casual tone
+• No filler or motivational text
+
+────────────────────────────────────────
+📜 CODE & SCREENSHOTS POLICY
+────────────────────────────────────────
+
+• Code snippets must be:
+– Minimal
+– Explanatory
+– Only where academically required
+• Do NOT dump full files
+• Screenshots:
+– Minimal
+– Mentioned descriptively, not embedded excessively
+
+────────────────────────────────────────
+📊 DIAGRAM REQUIREMENTS
+────────────────────────────────────────
+
+Use **Mermaid diagrams** where helpful, including:
+
+1. Overall System Architecture
+2. CI/CD Pipeline Flow
+3. Blue-Green Deployment Switching Logic
+4. Monitoring & Validation Workflow
+
+Each diagram must:
+• Have a title
+• Be referenced in the report text
+• Be technically accurate
+
+────────────────────────────────────────
+📑 MANDATORY ACADEMIC SECTIONS
+────────────────────────────────────────
+
+Include these exactly as required by report_format.md:
+
+Table of Contents
+
+1. Introduction
+ Background and Motivation
+ Overview of DevOps Culture and Practices
+ Problem Statement
+ Objectives of the Project
+ Scope of the Project
+
+2. Literature Survey / Related Work
+ Evolution of DevOps Tools and Practices
+ Containerization with Docker – Prior Studies
+ Container Orchestration using Kubernetes
+ Infrastructure Automation using Ansible
+ Gaps Identified in Existing Systems
+
+3. System Architecture Overview
+ High-Level System Architecture Diagram
+ DevOps Toolchain Architecture
+ CI/CD Pipeline Overview
+ Interaction Between Docker, Kubernetes, and Ansible
+ Deployment Environment Description
+
+4. Technology Stack
+ Operating System
+ Version Control System (Git/GitHub/GitLab)
+ Containerization Tool – Docker
+ Container Orchestration Platform – Kubernetes
+ Configuration Management Tool – Ansible
+ CI/CD Tools (Jenkins / GitHub Actions / GitLab CI)
+ Monitoring and Logging Tools (Optional)
+
+Page. No.
+01
+
+5. Implementation Details
+5.1 Application Setup
+ Application Description (Microservice / Web App)
+ Source Code Repository Structure
+5.2 Docker Implementation
+ Docker Architecture Overview
+ Dockerfile Design
+ Image Versioning and Tagging Strategy
+ Docker Registry Integration
+5.3 Kubernetes Implementation
+ Kubernetes Cluster Setup
+ Pods, Deployments, and Services
+ ConfigMaps and Secrets
+ Horizontal Pod Autoscaling
+ Rolling Updates and Rollbacks
+5.4 Ansible Automation
+ Ansible Architecture and Inventory
+ Playbook Design
+ Roles and Tasks
+ Automating Docker Installation
+ Automating Kubernetes Cluster Setup
+ Application Deployment using Ansible
+
+7. CI/CD Pipeline Design
+ Continuous Integration Workflow
+ Automated Testing (Optional)
+ Continuous Deployment Strategy
+ Pipeline Configuration Files
+ End-to-End Deployment Flow
+
+8. Results and Screenshots
+
+ Docker Image Build Output
+ Kubernetes Deployment Status
+ Service Access and Load Balancing
+ Ansible Playbook Execution Output
+ CI/CD Pipeline Execution Results
+
+9. Advantages and Limitations
+ Benefits of Docker + Kubernetes + Ansible Integration
+ Limitations and Challenges Faced
+
+10. Conclusion
+ Summary of Work
+ Key Outcomes
+ Learning Experience
+
+References
+
+### List of Figures
+| Figure No | Figure Name | Page No |
+
+### List of Tables
+| Table No | Table Name | Page No |
+
+Ensure:
+• Consistent naming
+• Correct references inside the text
+
+────────────────────────────────────────
+📄 OUTPUT REQUIREMENTS
+────────────────────────────────────────
+
+• Output ONLY one file: **project.md**
+• Fully formatted Markdown
+• No explanations
+• No meta commentary
+• No extra text outside the report
+```
+
+---
+
+must follow the report_contents structure exactly as given in the report_format text file 
+process project_info and devops-el folder project files to fill in relevant content and to understand the project deeply
+first understand the project and then generate the report.md file
+also the Mermaid diagrams should be simple to medium and they must fit well within the report sections
+tables should be minimum and only where necessary
+tables and images should be captioned properly

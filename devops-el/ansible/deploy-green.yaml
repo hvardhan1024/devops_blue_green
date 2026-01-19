@@ -1,0 +1,30 @@
+---
+- name: Blue-Green Deployment - Deploy to Green
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    namespace: "backend"
+    deployment_name: "devops-el-green"
+    service_name: "devops-el-lb"
+    image_tag: "devops-el:v2"
+
+  tasks:
+    - name: Update Green deployment image
+      shell: kubectl set image deployment/{{ deployment_name }} devops-el={{ image_tag }} -n {{ namespace }}
+
+    - name: Scale up Green deployment
+      shell: kubectl scale deployment/{{ deployment_name }} --replicas=1 -n {{ namespace }}
+
+    - name: Wait for Green to be ready
+      shell: kubectl rollout status deployment/{{ deployment_name }} -n {{ namespace }} --timeout=60s
+
+    - name: Switch traffic to Green
+      shell: kubectl patch svc {{ service_name }} -n {{ namespace }} -p '{"spec":{"selector":{"color":"green"}}}'
+
+    - name: Show status
+      shell: kubectl get pods -n {{ namespace }}
+      register: pods_status
+
+    - debug:
+        msg: "{{ pods_status.stdout_lines }}"

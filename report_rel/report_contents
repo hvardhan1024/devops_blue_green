@@ -1,0 +1,83 @@
+Table of Contents
+
+1. Introduction
+ Background and Motivation
+ Overview of DevOps Culture and Practices
+ Problem Statement
+ Objectives of the Project
+ Scope of the Project
+
+2. Literature Survey / Related Work
+ Evolution of DevOps Tools and Practices
+ Containerization with Docker – Prior Studies
+ Container Orchestration using Kubernetes
+ Infrastructure Automation using Ansible
+ Gaps Identified in Existing Systems
+
+3. System Architecture Overview
+ High-Level System Architecture Diagram
+ DevOps Toolchain Architecture
+ CI/CD Pipeline Overview
+ Interaction Between Docker, Kubernetes, and Ansible
+ Deployment Environment Description
+
+4. Technology Stack
+ Operating System
+ Version Control System (Git/GitHub/GitLab)
+ Containerization Tool – Docker
+ Container Orchestration Platform – Kubernetes
+ Configuration Management Tool – Ansible
+ CI/CD Tools (Jenkins / GitHub Actions / GitLab CI)
+ Monitoring and Logging Tools (Optional)
+
+Page. No.
+01
+
+5. Implementation Details
+5.1 Application Setup
+ Application Description (Microservice / Web App)
+ Source Code Repository Structure
+5.2 Docker Implementation
+ Docker Architecture Overview
+ Dockerfile Design
+ Image Versioning and Tagging Strategy
+ Docker Registry Integration
+5.3 Kubernetes Implementation
+ Kubernetes Cluster Setup
+ Pods, Deployments, and Services
+ ConfigMaps and Secrets
+ Horizontal Pod Autoscaling
+ Rolling Updates and Rollbacks
+5.4 Ansible Automation
+ Ansible Architecture and Inventory
+ Playbook Design
+ Roles and Tasks
+ Automating Docker Installation
+ Automating Kubernetes Cluster Setup
+ Application Deployment using Ansible
+
+7. CI/CD Pipeline Design
+ Continuous Integration Workflow
+ Automated Testing (Optional)
+ Continuous Deployment Strategy
+ Pipeline Configuration Files
+ End-to-End Deployment Flow
+
+8. Results and Screenshots
+
+ Docker Image Build Output
+ Kubernetes Deployment Status
+ Service Access and Load Balancing
+ Ansible Playbook Execution Output
+ CI/CD Pipeline Execution Results
+
+9. Advantages and Limitations
+ Benefits of Docker + Kubernetes + Ansible Integration
+ Limitations and Challenges Faced
+
+10. Conclusion
+ Summary of Work
+ Key Outcomes
+ Learning Experience
+
+References

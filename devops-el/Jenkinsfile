@@ -1,0 +1,98 @@
+pipeline {
+    agent {
+        label 'worker-node'
+    }
+    
+    environment {
+        PROJECT_DIR = '/home/1RV24MC042_harshavardhan_b_r/Documents/Obsidian Vault/RVCE_/misc/devops_EL/devops-el'
+    }
+    
+    stages {
+        stage('Setup Environment') {
+            steps {
+                sh '''
+                    echo "Setting up Minikube Docker environment..."
+                    eval $(minikube docker-env)
+                    docker --version
+                    kubectl get nodes
+                '''
+            }
+        }
+        
+        stage('Build v2 Image') {
+            steps {
+                sh '''
+                    eval $(minikube docker-env)
+                    cd "${PROJECT_DIR}"
+                    docker build -t devops-el:v2 -f Dockerfile.v2 .
+                    echo "v2 image built!"
+                '''
+            }
+        }
+        
+        stage('Deploy to Green') {
+            steps {
+                sh '''
+                    echo "Deploying v2 to GREEN environment..."
+                    kubectl set image deployment/devops-el-green devops-el=devops-el:v2 -n backend
+                    kubectl scale deployment/devops-el-green --replicas=1 -n backend
+                    kubectl rollout status deployment/devops-el-green -n backend --timeout=60s
+                    echo "GREEN deployment ready!"
+                '''
+            }
+        }
+        
+        stage('Switch Traffic to Green') {
+            steps {
+                sh '''
+                    echo "Switching traffic to GREEN..."
+                    kubectl patch svc devops-el-lb -n backend -p '{"spec":{"selector":{"color":"green"}}}'
+                    echo "Traffic now going to GREEN!"
+                '''
+            }
+        }
+        
+        stage('Health Monitoring') {
+            steps {
+                sh '''
+                    echo "Running health checks..."
+                    BACKEND_URL=$(minikube service devops-el-lb -n backend --url)
+                    error_count=0
+                    
+                    for i in 1 2 3; do
+                        echo "Health check $i/3..."
+                        response=$(curl -s -o /dev/null -w "%{http_code}" $BACKEND_URL/api/status)
+                        echo "Response: $response"
+                        if [ "$response" != "200" ]; then
+                            error_count=$((error_count + 1))
+                        fi
+                        sleep 5
+                    done
+                    
+                    echo "Errors: $error_count/3"
+                    if [ $error_count -gt 1 ]; then
+                        echo "Too many errors - will trigger rollback"
+                        exit 1
+                    fi
+                '''
+            }
+        }
+    }
+    
+    post {
+        failure {
+            sh '''
+                echo "ROLLBACK: Switching back to BLUE..."
+                kubectl patch svc devops-el-lb -n backend -p '{"spec":{"selector":{"color":"blue"}}}'
+                kubectl scale deployment/devops-el-green --replicas=0 -n backend
+                echo "Rollback complete - BLUE is active"
+            '''
+        }
+        success {
+            sh '''
+                echo "SUCCESS: GREEN is now live!"
+                kubectl scale deployment/devops-el-blue --replicas=0 -n backend
+            '''
+        }
+    }
+}
